@@ -211,7 +211,7 @@ function DriverAnalyzer() {
         <div className="summary-row">
           <span>📉 Most Consistent:</span>
           <span>
-            {stats1.avgFinish < stats2.avgFinish ? driver1 : driver2}
+            {Number(stats1.avgFinish) < Number(stats2.avgFinish) ? driver1 : driver2}
           </span>
         </div>
       </div>
