@@ -2,6 +2,8 @@
 
 A full-stack web app for exploring Formula 1 seasons and comparing drivers and teams, built with React and Node.js.
 
+Built by [Shashwat Karn](https://github.com/SHASHWATKARN26) and [Aryan Anand](https://github.com/AryanAnand1978).
+
 ## Features
 
 - **Season browser:** race calendar, driver standings and constructor standings, by season
