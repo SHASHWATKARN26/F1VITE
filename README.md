@@ -72,4 +72,4 @@ server/
 
 ## Related project
 
-[F1 probability and statistics platform](https://github.com/SHASHWATKARN26/F1_PROBABLITY): regression and probability distributions on lap-time data, with a FastAPI backend.
+[F1 probability and statistics platform](https://github.com/SHASHWATKARN26/F1_PROBABILITY): regression and probability distributions on lap-time data, with a FastAPI backend.
