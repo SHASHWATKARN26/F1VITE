@@ -109,8 +109,10 @@ function DriverAnalyzer() {
       v.push(`${s1.wins > s2.wins ? d1 : d2} had more wins.`);
     }
 
-    if (s1.avgFinish !== s2.avgFinish) {
-      v.push(`${s1.avgFinish < s2.avgFinish ? d1 : d2} was more consistent.`);
+    const avg1 = Number(s1.avgFinish);
+    const avg2 = Number(s2.avgFinish);
+    if (avg1 !== avg2) {
+      v.push(`${avg1 < avg2 ? d1 : d2} had the better average finish.`);
     }
 
     if (s1.dnfs !== s2.dnfs) {
