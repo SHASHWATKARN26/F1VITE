@@ -16,7 +16,7 @@ A full-stack web app for exploring Formula 1 seasons and comparing drivers and t
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     U[React app] -->|races, drivers, chat| S[Express server]
     U -->|standings, team results| F[Jolpica F1 API]
     S --> F
