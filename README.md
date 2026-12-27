@@ -1,15 +1,31 @@
-# F1 Statistics Analyzer
+<img src="docs/banner.svg" alt="F1 Statistics Analyzer" width="100%">
 
-A full-stack web app for exploring Formula 1 seasons and comparing drivers and teams, built with React and Node.js.
+A full-stack web app for exploring Formula 1 seasons and comparing drivers and teams, with an AI chatbot for questions about the sport.
 
-Built by [Shashwat Karn](https://github.com/SHASHWATKARN26) and [Aryan Anand](https://github.com/AryanAnand1978).
+**[Features](#features)** · **[How it works](#how-it-works)** · **[Run it locally](#run-it-locally)** · **[API](#api)**
 
 ## Features
 
-- **Season browser:** race calendar, driver standings and constructor standings, by season
-- **Driver comparison:** points, wins, podiums, average finish and DNFs for any two drivers, with a race-by-race table and a performance chart
-- **Team comparison:** season metrics, points-per-race chart and race-by-race results for two constructors
-- **F1 Analyst chatbot:** answers simple stat questions from the loaded standings, and sends analytical questions to a language model through the backend
+| | |
+|---|---|
+| **Season browser** | Race calendar, driver standings and constructor standings for each season |
+| **Driver comparison** | Points, wins, podiums, average finish and DNFs, with a race-by-race table and chart |
+| **Team comparison** | Season metrics, points per race and race results for two constructors |
+| **F1 Analyst chatbot** | Answers simple questions from the data on the page and sends the rest to an AI model |
+
+## How it works
+
+```mermaid
+flowchart LR
+    U[React app] -->|races, drivers, chat| S[Express server]
+    U -->|standings, team results| F[Jolpica F1 API]
+    S --> F
+    S -->|chat questions| A[OpenRouter]
+```
+
+- **The API key stays on the server.** The browser never sees it.
+- **Fewer AI calls.** The chatbot checks that a question is about F1, tries to answer it from loaded data, and only then asks the model.
+- **Caching.** Repeated questions are answered from a cache in the browser and for five minutes on the server.
 
 ## Tech stack
 
@@ -17,14 +33,8 @@ Built by [Shashwat Karn](https://github.com/SHASHWATKARN26) and [Aryan Anand](ht
 |---|---|
 | Frontend | React 19, React Router, Recharts, Vite |
 | Backend | Node.js, Express 5 |
-| Data | [Jolpica F1 API](https://github.com/jolpica/jolpica-f1) (Ergast-compatible) |
+| Data | [Jolpica F1 API](https://github.com/jolpica/jolpica-f1) |
 | AI | [OpenRouter](https://openrouter.ai) |
-
-## How it works
-
-The Express server passes race and driver requests to the F1 API and keeps the OpenRouter key out of the browser. Some pages, such as standings and team comparison, call the F1 API directly.
-
-To avoid unnecessary AI calls, the chatbot first checks that a question is about F1, then tries to answer it from data already on the page. Only the remaining questions go to the model. Responses are cached in the browser and for five minutes on the server.
 
 ## Run it locally
 
@@ -39,8 +49,6 @@ cp .env.example .env        # then add your OpenRouter key
 node --env-file=.env server.js
 ```
 
-The server runs on `http://localhost:5000`. The key is only needed for the chatbot.
-
 **2. Start the frontend** in a second terminal
 
 ```bash
@@ -50,28 +58,19 @@ cp .env.example .env
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Open `http://localhost:5173`. The OpenRouter key is only needed for the chatbot.
 
-## API routes
+## API
 
 | Method | Route | Purpose |
 |---|---|---|
 | GET | `/api/races?season=2024` | Race calendar for a season |
-| GET | `/api/f1/:season/drivers/:driver/results.json` | One driver's results for a season |
+| GET | `/api/f1/:season/drivers/:driver/results.json` | One driver's results |
 | GET | `/api/team-comparison?team1=&team2=&season=` | Compare two constructors |
-| POST | `/api/chat` | Send a question to the AI analyst |
+| POST | `/api/chat` | Ask the AI analyst a question |
 
-## Project structure
+## Authors
 
-```text
-frontend/src/
-  components/   pages, analyzers and chatbot
-  css/          page styles
-  services/     API helper
-server/
-  server.js     Express API
-```
+Built by [Shashwat Karn](https://github.com/SHASHWATKARN26) and [Aryan Anand](https://github.com/AryanAnand1978).
 
-## Related project
-
-[F1 probability and statistics platform](https://github.com/SHASHWATKARN26/F1_PROBABILITY): regression and probability distributions on lap-time data, with a FastAPI backend.
+See also: [F1 Probability and Statistics](https://github.com/SHASHWATKARN26/F1_PROBABILITY), which applies regression and probability distributions to lap times.
